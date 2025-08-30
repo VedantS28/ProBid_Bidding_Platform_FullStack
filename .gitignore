@@ -1,0 +1,5 @@
+backend/auction/src/main/resources/demo-data/load_test_data.bat
+backend/auction/DTO_ORGANIZATION_SUMMARY.md
+backend/auction/API_DOCUMENTATION.md
+backend/auction/ProBid-Auction-API.postman_collection.json
+backend/auction/WEBSOCKET_INTEGRATION_PLAN.md

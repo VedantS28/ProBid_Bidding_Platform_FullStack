@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:latest
+    container_name: auction_postgres
+    hostname: a5d13a9d340a
+    environment:
+      POSTGRES_USER: auction_user
+      POSTGRES_PASSWORD: auction_pass
+      POSTGRES_DB: auction_db
+      PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/17/bin
+      GOSU_VERSION: 1.17
+      LANG: en_US.utf8
+      PG_MAJOR: 17
+      PG_VERSION: 17.6-1.pgdg13+1
+
+    ports:
+      - "5432:5432"
+    restart: "no"
+    networks:
+      - auction_net
+
+  backend:
+    build: .
+    container_name: auction_backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/auction_db
+      SPRING_DATASOURCE_USERNAME: auction_user
+      SPRING_DATASOURCE_PASSWORD: auction_pass
+      APP_LOAD_DEMO_DATA: "true"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    networks:
+      - auction_net
+
+networks:
+  auction_net:
+    driver: bridge
